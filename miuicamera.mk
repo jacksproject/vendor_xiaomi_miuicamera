@@ -53,6 +53,10 @@ SYSTEM_EXT_PRIVATE_SEPOLICY_DIRS += \
 SYSTEM_EXT_PUBLIC_SEPOLICY_DIRS += \
     $(CAMERA_PATH)/sepolicy/misys/public
 
+# Shim
+PRODUCT_PACKAGES += \
+    libgui_shim_miuicamera
+
 # MiSys HIDL deps
 PRODUCT_PACKAGES += \
     android.hidl.manager@1.0 \
