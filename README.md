@@ -1,16 +1,16 @@
 # proprietary_vendor_xiaomi_camera
 
-Prebuilt stock MIUI/Leica Camera for Poco F3/Redmi K40/Mi 11x (alioth), to include in custom ROM builds.
+Prebuilt stock MIUI/Leica Camera for Mi 10S (thyme), to include in custom ROM builds.
 
 ### How to use?
 
-1. Clone this repo to `vendor/xiaomi/camera`
+1. Clone this repo to `vendor/xiaomi/miuicamera-thyme`
 
 2. Inherit it from `device.mk` in device tree:
 
 ```
 # Camera
-$(call inherit-product-if-exists, vendor/xiaomi/camera/miuicamera.mk)
+$(call inherit-product-if-exists, vendor/xiaomi/miuicamera-thyme/miuicamera.mk)
 ```
 
 3. Ensure that you added misys vintf dependencies in your framework_compatibility_matrix.xml:
@@ -28,4 +28,3 @@ $(call inherit-product-if-exists, vendor/xiaomi/camera/miuicamera.mk)
         </interface>
     </hal>
 ```
-3.1 Reference - https://github.com/VoidUI-Devices/device_xiaomi_sm8250-common/commit/c8ae872b8fdbc682da0f98a2031125d68ef0afe9

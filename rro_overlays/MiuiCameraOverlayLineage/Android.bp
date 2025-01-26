@@ -1,4 +1,4 @@
 runtime_resource_overlay {
-    name: "MiuiCameraOverlayLos",
+    name: "MiuiCameraOverlayLineage",
     product_specific: true,
 }

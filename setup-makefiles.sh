@@ -8,8 +8,8 @@
 
 set -e
 
-DEVICE=camera
-DEVICE_COMMON=camera
+DEVICE=miuicamera-thyme
+DEVICE_COMMON=miuicamera-thyme
 VENDOR=xiaomi
 
 # Load extract_utils and do some sanity checks
@@ -29,10 +29,10 @@ source "${HELPER}"
 
 function vendor_imports() {
     cat <<EOF >>"$1"
-                "device/xiaomi/alioth",
+        "device/xiaomi/thyme",
 		"device/xiaomi/sm8250-common",
 		"hardware/qcom-caf/sm8250",
-                "hardware/xiaomi",
+        "hardware/xiaomi",
 		"vendor/qcom/opensource/commonsys/display",
 		"vendor/qcom/opensource/commonsys-intf/display",
 		"vendor/qcom/opensource/dataservices",
@@ -67,7 +67,7 @@ function lib_to_package_fixup() {
 setup_vendor "${DEVICE}" "${VENDOR}" "${ANDROID_ROOT}" true
 
 # Warning headers and guards
-write_headers "alioth"
+write_headers "thyme"
 sed -i 's|device/|vendor/|g' "$ANDROIDBP" "$ANDROIDMK" "$BOARDMK" "$PRODUCTMK"
 
 write_makefiles "${MY_DIR}/proprietary-files.txt" true

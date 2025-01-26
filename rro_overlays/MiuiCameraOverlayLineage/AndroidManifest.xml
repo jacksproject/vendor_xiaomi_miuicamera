@@ -1,6 +1,4 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.android.overlay.miuicameralos"
-    android:versionCode="1"
-    android:versionName="1.0">
+    package="org.lineage.overlay.miuicamera">
     <overlay android:targetPackage="lineageos.platform" android:priority="1" android:isStatic="true"/>
 </manifest>

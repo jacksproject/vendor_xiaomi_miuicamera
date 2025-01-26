@@ -8,7 +8,7 @@
 
 set -e
 
-DEVICE=camera
+DEVICE=miuicamera-thyme
 VENDOR=xiaomi
 
 # Load extract_utils and do some sanity checks
@@ -58,7 +58,8 @@ fi
 function blob_fixup() {
     case "${1}" in
         system/lib64/libmicampostproc_client.so)
-            patchelf --remove-needed libhidltransport.so "${2}"
+            [ "$2" = "" ] && return 0
+            grep -q "libhidltransport.so" "${2}" || patchelf --remove-needed libhidltransport.so "${2}"
             ;;
         system/lib64/libcamera_algoup_jni.xiaomi.so)
             [ "$2" = "" ] && return 0
