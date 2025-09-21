@@ -151,14 +151,92 @@ cc_prebuilt_library_shared {
     prefer: true,
 }
 
+// Stock MiuiCamera
 android_app_import {
     name: "MiuiCamera",
     owner: "xiaomi",
     apk: "proprietary/system/priv-app/MiuiCamera/MiuiCamera.apk",
-    overrides: ["Aperture", "Snap", "Camera2", "GoogleCameraGo"],
+    overrides: [
+        "Aperture",
+        "Snap",
+        "Camera2",
+        "GoogleCameraGo",
+    ],
     certificate: "platform",
+    privileged: true,
     dex_preopt: {
         enabled: false,
     },
+}
+
+// Leica SEV 4.7
+android_app_import {
+    name: "MiuiCamera_Leica_SEV_4_7",
+    owner: "xiaomi",
+    apk: "proprietary/system/priv-app/MiuiCamera_Leica_SEV_4_7/MiuiCamera.apk",
+    certificate: "platform",
     privileged: true,
+    overrides: [
+        "Aperture",
+        "Snap",
+        "Camera2",
+        "GoogleCameraGo",
+    ],
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+// Leica SEV 5.0
+android_app_import {
+    name: "MiuiCamera_Leica_SEV_5_0",
+    owner: "xiaomi",
+    apk: "proprietary/system/priv-app/MiuiCamera_Leica_SEV_5_0/MiuiCamera.apk",
+    certificate: "platform",
+    privileged: true,
+    overrides: [
+        "Aperture",
+        "Snap",
+        "Camera2",
+        "GoogleCameraGo",
+    ],
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+// Leica Holy 4.5
+android_app_import {
+    name: "MiuiCamera_Leica_Holy_4_5",
+    owner: "xiaomi",
+    apk: "proprietary/system/priv-app/MiuiCamera_Leica_Holy_4_5/MiuiCamera.apk",
+    certificate: "platform",
+    privileged: true,
+    overrides: [
+        "Aperture",
+        "Snap",
+        "Camera2",
+        "GoogleCameraGo",
+    ],
+    dex_preopt: {
+        enabled: false,
+    },
+}
+
+// Leica Holy 5.0
+android_app_import {
+    name: "MiuiCamera_Leica_Holy_5_0",
+    owner: "xiaomi",
+    apk: "proprietary/system/priv-app/MiuiCamera_Leica_Holy_5_0/MiuiCamera.apk",
+    certificate: "platform",
+    privileged: true,
+    overrides: [
+        "Aperture",
+        "Snap",
+        "Camera2",
+        "GoogleCameraGo",
+    ],
+    dex_preopt: {
+        enabled: false,
+    },
 }

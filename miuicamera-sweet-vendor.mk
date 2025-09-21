@@ -9,5 +9,46 @@ PRODUCT_PACKAGES += \
     libcamera_algoup_jni.xiaomi \
     libcamera_mianode_jni.xiaomi \
     libmicampostproc_client \
-    vendor.xiaomi.hardware.campostproc@1.0 \
-    MiuiCamera
+    vendor.xiaomi.hardware.campostproc@1.0
+
+
+# Stock MiuiCamera
+ifeq ($(strip $(TARGET_USES_STOCK_MIUICAMERA)),true)
+    $(warning Building with Stock MiuiCamera)
+    PRODUCT_PACKAGES += MiuiCamera
+endif
+
+# Leica Camera SEV 4.7
+ifeq ($(strip $(TARGET_USES_LEICA_SEV47)),true)
+    $(warning Building with Leica Camera SEV 4.7)
+    PRODUCT_PACKAGES += MiuiCamera_Leica_SEV_4_7
+endif
+
+# Leica Camera SEV 5.0
+ifeq ($(strip $(TARGET_USES_LEICA_SEV50)),true)
+    $(warning Building with Leica Camera SEV 5.0)
+    PRODUCT_PACKAGES += MiuiCamera_Leica_SEV_5_0
+endif
+
+# Leica Camera Holy 4.5
+ifeq ($(strip $(TARGET_USES_LEICA_HOLY45)),true)
+    $(warning Building with Leica Camera Holy 4.5)
+    PRODUCT_PACKAGES += MiuiCamera_Leica_Holy_4_5
+endif
+
+# Leica Camera Holy 5.0
+ifeq ($(strip $(TARGET_USES_LEICA_HOLY50)),true)
+    $(warning Building with Leica Camera Holy 5.0)
+    PRODUCT_PACKAGES += MiuiCamera_Leica_Holy_5_0
+endif
+
+# Fallback
+ifneq ($(or \
+    $(TARGET_USES_STOCK_MIUICAMERA), \
+    $(TARGET_USES_LEICA_SEV47), \
+    $(TARGET_USES_LEICA_SEV50), \
+    $(TARGET_USES_LEICA_HOLY45), \
+    $(TARGET_USES_LEICA_HOLY50)),true)
+    $(warning No TARGET_USES_* camera flag set — defaulting to Stock MiuiCamera)
+    PRODUCT_PACKAGES += MiuiCamera
+endif
